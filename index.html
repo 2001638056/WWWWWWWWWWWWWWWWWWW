@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أوج | مدرسة مؤتة الثانوية للبنين</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --bg-page: #04020a;
+      --bg-sidebar: rgba(11, 7, 22, 0.88);
+      --bg-surface: rgba(18, 12, 36, 0.78);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(157, 0, 255, 0.32);
+      --brand-purple: #9D00FF;
+    }
+
+    body.light-mode {
+      --bg-page: #f4f6fb;
+      --bg-sidebar: rgba(255, 255, 255, 0.92);
+      --bg-surface: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --border-subtle: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+
+    body {
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 55% 12%, rgba(157, 0, 255, 0.35) 0%, transparent 48%),
+        radial-gradient(circle at 15% 85%, rgba(59, 130, 246, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(157, 0, 255, 0.25) 0%, transparent 45%),
+        linear-gradient(rgba(157, 0, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157, 0, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+      color: var(--text-primary);
+      display: flex;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .neon-waves {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 265px;
+      height: 180px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.75;
+    }
+
+    .scene-props {
+      position: fixed;
+      inset: 0;
+      right: 265px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .prop-item {
+      position: absolute;
+      filter: drop-shadow(0 0 22px rgba(157, 0, 255, 0.45));
+      animation: floatProp 6s ease-in-out infinite;
+    }
+
+    .prop-books-cap { left: 2%; bottom: 4%; width: 210px; opacity: 0.55; animation-delay: 0s; }
+    .prop-laptop { right: 2%; bottom: 4%; width: 230px; opacity: 0.55; animation-delay: 1.5s; }
+    .prop-teacher-board { left: 4%; top: 11%; width: 175px; opacity: 0.42; animation-delay: 0.8s; }
+    .prop-btec-badges { right: 3%; top: 12%; display: flex; flex-direction: column; gap: 10px; opacity: 0.65; animation-delay: 2.2s; }
+
+    .btec-chip {
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-weight: 900;
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      background: rgba(20, 12, 42, 0.75);
+      color: #e879f9;
+      box-shadow: 0 0 18px rgba(157, 0, 255, 0.35);
+    }
+
+    @keyframes floatProp {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(1.5deg); }
+    }
+
+    .sidebar {
+      width: 265px;
+      background: var(--bg-sidebar);
+      backdrop-filter: blur(22px);
+      border-left: 1px solid var(--border-subtle);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: fixed;
+      top: 0; right: 0; bottom: 0;
+      z-index: 50;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      padding: 4px 10px 22px;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 18px;
+    }
+
+    .sidebar-brand span {
+      background: linear-gradient(135deg, #fff, #d896ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 15px;
+      border-radius: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      border: 1px solid transparent;
+    }
+
+    .sidebar-link:hover {
+      background: rgba(157, 0, 255, 0.15);
+      color: var(--text-primary);
+      box-shadow: 0 0 15px rgba(157, 0, 255, 0.25);
+    }
+
+    .sidebar-link.active {
+      background: linear-gradient(135deg, rgba(157, 0, 255, 0.3), rgba(157, 0, 255, 0.1));
+      border-color: rgba(157, 0, 255, 0.5);
+      color: #e879f9;
+      font-weight: 800;
+      box-shadow: 0 0 20px rgba(157, 0, 255, 0.35);
+    }
+
+    .sidebar-footer { border-top: 1px solid var(--border-subtle); padding-top: 16px; font-size: 0.82rem; color: var(--text-secondary); }
+
+    .main-area {
+      margin-right: 265px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 10;
+    }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 18px 36px; gap: 12px; flex-wrap: wrap; }
+
+    .school-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg-surface); backdrop-filter: blur(12px); border: 1px solid var(--border-subtle);
+      padding: 8px 16px; border-radius: 30px; font-size: 0.88rem; color: var(--text-primary); font-weight: 700;
+      box-shadow: 0 0 18px rgba(157,0,255,0.22);
+    }
+
+    .school-badge-tag {
+      background: rgba(157, 0, 255, 0.25);
+      border: 1px solid rgba(157, 0, 255, 0.55);
+      color: #e879f9;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 12px #10b981; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+
+    .topbar-actions { display: flex; align-items: center; gap: 12px; }
+    .theme-btn { background: var(--bg-surface); border: 1px solid var(--border-subtle); color: var(--text-primary); width: 40px; height: 40px; border-radius: 12px; cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+    .btn-top-login { background: rgba(15,10,28,0.6); backdrop-filter: blur(8px); border: 1px solid var(--border-subtle); color: var(--text-primary); font-weight: 700; font-size: 0.92rem; cursor: pointer; padding: 9px 18px; border-radius: 12px; transition: 0.2s; }
+    .btn-top-login:hover { border-color: var(--brand-purple); background: rgba(157, 0, 255, 0.16); }
+
+    .btn-top-register {
+      background: linear-gradient(135deg, #9D00FF, #4f46e5);
+      color: #fff; border: none; font-weight: 700; font-size: 0.92rem;
+      padding: 10px 22px; border-radius: 12px; cursor: pointer;
+      box-shadow: 0 0 25px rgba(157, 0, 255, 0.6);
+      transition: 0.25s;
+    }
+    .btn-top-register:hover { transform: translateY(-2px); box-shadow: 0 0 38px rgba(157, 0, 255, 0.9); }
+
+    .content-container { max-width: 1100px; width: 100%; margin: 0 auto; padding: 8px 36px 50px; }
+
+    .hero-banner {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(88, 0, 173, 0.92) 0%, rgba(34, 4, 72, 0.92) 55%, rgba(14, 2, 30, 0.95) 100%);
+      backdrop-filter: blur(18px);
+      border-radius: 30px; padding: 46px 50px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
+      color: #fff; border: 1.5px solid rgba(157, 0, 255, 0.6);
+      box-shadow: 0 0 65px rgba(157, 0, 255, 0.42), inset 0 0 30px rgba(157, 0, 255, 0.22);
+      margin-bottom: 42px;
+    }
+
+    .hero-right h1 { font-size: 2.35rem; font-weight: 900; line-height: 1.25; margin: 16px 0 14px; text-shadow: 0 0 22px rgba(157,0,255,0.65); }
+    .hero-right p { color: rgba(255, 255, 255, 0.9); font-size: 1.04rem; line-height: 1.7; margin-bottom: 28px; max-width: 520px; }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-hero-white {
+      background: #ffffff; color: #4c0099; border: none; padding: 13px 26px; border-radius: 14px;
+      font-weight: 800; font-size: 0.98rem; cursor: pointer; box-shadow: 0 0 25px rgba(255, 255, 255, 0.5); transition: 0.25s;
+    }
+    .btn-hero-white:hover { transform: translateY(-2px); box-shadow: 0 0 38px rgba(255, 255, 255, 0.85); }
+
+    .btn-hero-glass {
+      background: rgba(157, 0, 255, 0.22); backdrop-filter: blur(10px); color: #fff;
+      border: 1px solid rgba(157, 0, 255, 0.65); padding: 13px 26px; border-radius: 14px;
+      font-weight: 700; font-size: 0.98rem; cursor: pointer; box-shadow: 0 0 20px rgba(157,0,255,0.3); transition: 0.25s;
+    }
+    .btn-hero-glass:hover { background: rgba(157, 0, 255, 0.42); }
+
+    .preview-widget {
+      background: rgba(14, 9, 28, 0.92); color: #fff; border-radius: 26px; padding: 26px;
+      transform: rotate(-2.5deg); border: 1.5px solid rgba(157, 0, 255, 0.55);
+      box-shadow: 0 0 45px rgba(157, 0, 255, 0.4); transition: all 0.35s ease; cursor: pointer;
+    }
+    .preview-widget:hover { transform: rotate(0deg) translateY(-4px) scale(1.02); border-color: #c084fc; box-shadow: 0 0 65px rgba(157, 0, 255, 0.65); }
+
+    .widget-row {
+      display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; border-radius: 14px;
+      background: rgba(28, 18, 52, 0.85); border: 1px solid rgba(157, 0, 255, 0.35); margin-bottom: 10px; font-size: 0.9rem; font-weight: 700;
+    }
+
+    .features-title { font-size: 1.7rem; font-weight: 900; margin-bottom: 6px; text-shadow: 0 0 15px rgba(157,0,255,0.4); }
+    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; margin-top: 20px; }
+    .feature-box {
+      background: var(--bg-surface); backdrop-filter: blur(16px); border: 1px solid var(--border-subtle);
+      border-radius: 20px; padding: 24px; transition: all 0.25s ease;
+      box-shadow: 0 0 25px rgba(157,0,255,0.1);
+    }
+    .feature-box:hover { border-color: #a855f7; transform: translateY(-4px); box-shadow: 0 0 40px rgba(157, 0, 255, 0.35); }
+
+    .feature-icon {
+      width: 46px; height: 46px; border-radius: 14px; background: rgba(157, 0, 255, 0.22);
+      border: 1px solid rgba(157, 0, 255, 0.55); display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 14px; box-shadow: 0 0 18px rgba(157,0,255,0.35);
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(3, 1, 8, 0.86); backdrop-filter: blur(12px);
+      display: none; align-items: center; justify-content: center; z-index: 200; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: rgba(15, 10, 28, 0.96); border: 1.5px solid rgba(157, 0, 255, 0.65);
+      border-radius: 24px; padding: 30px; width: 100%; max-width: 440px; position: relative;
+      box-shadow: 0 0 65px rgba(157, 0, 255, 0.55);
+    }
+
+    .close-modal {
+      position: absolute; top: 18px; left: 18px; background: rgba(157, 0, 255, 0.2); border: 1px solid rgba(157, 0, 255, 0.45);
+      color: #fff; width: 32px; height: 32px; border-radius: 10px; font-size: 1.1rem; cursor: pointer;
+    }
+
+    .alert {
+      padding: 10px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.88rem; display: none;
+    }
+    .alert-error {
+      background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(239, 68, 68, 0.5); color: #fca5a5;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; margin-bottom: 6px; font-size: 0.88rem; font-weight: 600; color: var(--text-secondary); }
+    .form-group input, .form-group select {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(157, 0, 255, 0.45);
+      background: rgba(5, 3, 12, 0.92); color: var(--text-primary); font-size: 0.95rem;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: #c084fc; box-shadow: 0 0 20px rgba(157, 0, 255, 0.45); }
+    .form-group select option { background: #120c24; color: #fff; }
+
+    @media (max-width: 960px) {
+      .sidebar, .scene-props, .neon-waves { display: none; }
+      .main-area { margin-right: 0; }
+      .hero-banner { grid-template-columns: 1fr; padding: 32px 24px; }
+      .preview-widget { transform: none; }
+    }
+  </style>
+</head>
+<body onload="checkAuthStatus()">
+
+  <svg class="neon-waves" viewBox="0 0 1440 200" preserveAspectRatio="none">
+    <path d="M0,120 C360,200 720,40 1440,130 L1440,200 L0,200 Z" fill="rgba(157,0,255,0.14)"/>
+    <path d="M0,145 C420,70 960,195 1440,115" fill="none" stroke="#9D00FF" stroke-width="2.5"/>
+    <path d="M0,165 C480,210 1020,95 1440,155" fill="none" stroke="#3b82f6" stroke-width="2"/>
+  </svg>
+
+  <div class="scene-props">
+    <div class="prop-item prop-teacher-board">
+      <svg viewBox="0 0 220 170" fill="none">
+        <rect x="65" y="18" width="140" height="90" rx="10" fill="#130b29" stroke="#a855f7" stroke-width="2.5"/>
+        <line x1="85" y1="42" x2="165" y2="42" stroke="#c084fc" stroke-width="3" stroke-linecap="round"/>
+        <line x1="85" y1="60" x2="185" y2="60" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+        <rect x="85" y="75" width="38" height="18" rx="5" fill="rgba(157,0,255,0.35)" stroke="#e879f9"/>
+        <text x="94" y="88" fill="#fff" font-size="10" font-weight="bold">BTEC</text>
+        <circle cx="38" cy="65" r="14" fill="#1e123d" stroke="#c084fc" stroke-width="2.5"/>
+        <path d="M16,125 C16,98 60,98 60,125" fill="#1e123d" stroke="#9D00FF" stroke-width="2.5"/>
+        <line x1="55" y1="95" x2="105" y2="55" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="prop-item prop-btec-badges">
+      <div class="btec-chip">PASS • P1</div>
+      <div class="btec-chip" style="border-color:#60a5fa; color:#93c5fd;">MERIT • M1</div>
+      <div class="btec-chip" style="border-color:#f472b6; color:#f9a8d4;">DISTINCTION • D1</div>
+    </div>
+
+    <div class="prop-item prop-books-cap">
+      <svg viewBox="0 0 260 230" fill="none">
+        <polygon points="130,20 220,55 130,90 40,55" fill="url(#capGrad)" stroke="#d8b4fe" stroke-width="2.5"/>
+        <path d="M75,68 V98 C75,112 185,112 185,98 V68" fill="rgba(157,0,255,0.4)" stroke="#a855f7" stroke-width="2"/>
+        <line x1="210" y1="59" x2="210" y2="108" stroke="#f0abfc" stroke-width="3"/>
+        <circle cx="210" cy="112" r="5" fill="#f0abfc"/>
+        <rect x="42" y="128" width="176" height="25" rx="7" fill="#1b1136" stroke="#9D00FF" stroke-width="2.5"/>
+        <rect x="30" y="157" width="198" height="27" rx="7" fill="#241647" stroke="#60a5fa" stroke-width="2.5"/>
+        <rect x="48" y="188" width="166" height="25" rx="7" fill="#150d2b" stroke="#c084fc" stroke-width="2.5"/>
+        <defs>
+          <linearGradient id="capGrad" x1="40" y1="20" x2="220" y2="90" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#9D00FF"/>
+            <stop offset="100%" stop-color="#3b82f6"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <div class="prop-item prop-laptop">
+      <svg viewBox="0 0 280 215" fill="none">
+        <rect x="42" y="25" width="196" height="128" rx="14" fill="#120a26" stroke="url(#lapGrad)" stroke-width="3"/>
+        <rect x="52" y="35" width="176" height="108" rx="8" fill="#070312"/>
+        <g transform="translate(112, 58) scale(0.48)">
+          <polygon points="12,18 56,44 62,88 44,76 38,52" fill="#9D00FF"/>
+          <polygon points="20,46 54,66 56,78 28,62" fill="#c785ff"/>
+          <polygon points="60,42 94,45 101,56 96,60 66,56" fill="#9D00FF"/>
+          <polygon points="62,56 84,57 90,63 66,74" fill="#d39eff"/>
+          <polygon points="92,61 107,69 103,83 96,74 84,74" fill="#9D00FF"/>
+          <polygon points="65,77 81,70 91,106 72,91" fill="#9D00FF"/>
+        </g>
+        <polygon points="18,156 262,156 244,176 36,176" fill="#1c1238" stroke="#60a5fa" stroke-width="2.5"/>
+        <defs>
+          <linearGradient id="lapGrad" x1="42" y1="25" x2="238" y2="153" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#9D00FF"/>
+            <stop offset="100%" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div>
+      <a href="index.html" class="sidebar-brand">
+        <svg width="34" height="34" viewBox="0 0 120 120" fill="none">
+          <polygon points="12,18 56,44 62,88 44,76 38,52" fill="#9D00FF"/>
+          <polygon points="20,46 54,66 56,78 28,62" fill="#c785ff"/>
+          <polygon points="60,42 94,45 101,56 96,60 66,56" fill="#9D00FF"/>
+          <polygon points="62,56 84,57 90,63 66,74" fill="#d39eff"/>
+          <polygon points="92,61 107,69 103,83 96,74 84,74" fill="#9D00FF"/>
+          <polygon points="65,77 81,70 91,106 72,91" fill="#9D00FF"/>
+        </svg>
+        <span>أوج</span>
+      </a>
+
+      <!-- القائمة الجانبية مقتصرة على الرئيسية والصفوف والمجموعات فقط -->
+      <ul class="sidebar-menu" id="sidebarMenuList">
+        <li><a class="sidebar-link active" href="index.html"><span>🏠 الرئيسية</span></a></li>
+        <li><a class="sidebar-link" href="student-assignments.html"><span>👥 الصفوف والمجموعات</span></a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div style="font-weight:700; color:var(--text-primary); margin-bottom:4px;">منصة أوج • BTEC</div>
+      <div id="sidebarSchoolName">التسليم والتقييم في مكان واحد</div>
+      <div style="margin-top:12px;">
+        <button onclick="resetDemoData()" style="background:transparent; border:1px solid rgba(157,0,255,0.4); color:var(--text-secondary); padding:6px 12px; border-radius:10px; cursor:pointer; font-size:0.8rem; width:100%;">🔄 إعادة ضبط البيانات</button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-area">
+    <header class="topbar">
+      <div class="school-pill" id="schoolHeaderPill">
+        <span class="pulse-dot"></span>
+        <span id="welcomeUserText">بوابة BTEC الموحدة</span>
+      </div>
+
+      <div class="topbar-actions" id="topbarActions">
+        <button class="theme-btn" onclick="toggleTheme()" id="themeToggleBtn" title="تبديل المظهر">☀️</button>
+        <button class="btn-top-login" onclick="openAuthModal('login')">تسجيل الدخول</button>
+        <button class="btn-top-register" onclick="openAuthModal('register')">أنشئ حسابك</button>
+      </div>
+    </header>
+
+    <div class="content-container">
+      <section class="hero-banner">
+        <div class="hero-right">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div style="width:56px; height:56px; background:rgba(157,0,255,0.28); border:1px solid rgba(157,0,255,0.65); border-radius:16px; display:flex; align-items:center; justify-content:center; box-shadow: 0 0 22px rgba(157,0,255,0.5);">
+              <svg width="38" height="38" viewBox="0 0 120 120" fill="none">
+                <polygon points="12,18 56,44 62,88 44,76 38,52" fill="#ffffff"/>
+                <polygon points="20,46 54,66 56,78 28,62" fill="#e9d5ff"/>
+                <polygon points="60,42 94,45 101,56 96,60 66,56" fill="#ffffff"/>
+                <polygon points="62,56 84,57 90,63 66,74" fill="#e9d5ff"/>
+                <polygon points="92,61 107,69 103,83 96,74 84,74" fill="#ffffff"/>
+                <polygon points="65,77 81,70 91,106 72,91" fill="#ffffff"/>
+              </svg>
+            </div>
+            <span style="font-size: 2.6rem; font-weight: 900; letter-spacing:-0.5px;">أوج</span>
+          </div>
+
+          <h1>التسليم، المتابعة، وتقييم BTEC في مكان واحد.</h1>
+          <p>
+            تسليم مرقّم بالنسخ، فحص المعايير قبل الإرسال، رادار يحدد من يحتاجك أولاً، وتصحيح سريع بضغطة زر.
+          </p>
+
+          <div class="hero-actions" id="heroActions">
+            <button class="btn-hero-white" onclick="openAuthModal('register')">أنشئ حسابك ➔</button>
+            <button class="btn-hero-glass" onclick="openAuthModal('login')">تسجيل الدخول</button>
+          </div>
+        </div>
+
+        <div class="preview-widget" onclick="window.location.href='student-assignments.html'">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <div>
+              <div style="font-weight:900; font-size:1.05rem;">رادار الصف المباشر</div>
+              <div style="font-size:0.78rem; color:#a78bfa;">فرز تلقائي حسب أولوية المتابعة</div>
+            </div>
+            <span style="background:rgba(157,0,255,0.3); color:#e879f9; padding:5px 12px; border-radius:20px; font-size:0.78rem; font-weight:800; border:1px solid rgba(157,0,255,0.5);">BTEC</span>
+          </div>
+
+          <div class="widget-row" style="border-right: 4px solid #ef4444;">
+            <span>🔴 يحتاج متابعة</span>
+            <span style="color:#f87171; font-size:0.82rem; background:rgba(239,68,68,0.2); padding:3px 8px; border-radius:8px;">معيار B.P2</span>
+          </div>
+          <div class="widget-row" style="border-right: 4px solid #f59e0b;">
+            <span>🟡 راجعه لاحقاً</span>
+            <span style="color:#fbbf24; font-size:0.82rem; background:rgba(245,158,11,0.2); padding:3px 8px; border-radius:8px;">نسخة v2</span>
+          </div>
+          <div class="widget-row" style="border-right: 4px solid #10b981;">
+            <span>🟢 مكتمل المعايير</span>
+            <span style="color:#34d399; font-size:0.82rem; background:rgba(16,185,129,0.2); padding:3px 8px; border-radius:8px;">P • M • D</span>
+          </div>
+
+          <div style="margin-top:16px; padding-top:12px; border-top:1px solid rgba(157,0,255,0.3); display:flex; justify-content:space-between; align-items:center; font-size:0.82rem; color:#cbd5e1;">
+            <span>الفحص الذاتي قبل التسليم</span>
+            <span style="color:#e879f9; font-weight:800;">مفعّل ✓</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="features-title">شو بتلاقي على أوج</h2>
+        <p style="color: var(--text-secondary);">أدوات متكاملة لتنظيم تسليمات وتقييمات BTEC للمعلم والطالب.</p>
+
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-icon">📦</div>
+            <h3 style="margin-bottom:8px; font-size:1.08rem;">التسليم بالنسخ</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">ترقيم تلقائي لكل نسخة (v1, v2) مع إبراز النسخة الأخيرة وحالة التأخير بوضوح.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">📡</div>
+            <h3 style="margin-bottom:8px; font-size:1.08rem;">رادار الصف</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">تصنيف فوري للطلاب (🔴 يحتاجك الآن، 🟡 للمراجعة، 🟢 مكتمل) لتعرف بمن تبدأ.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">⚡</div>
+            <h3 style="margin-bottom:8px; font-size:1.08rem;">التصحيح السريع</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">ملف الطالب ومعايير P/M/D وبنك التعليقات في شاشة واحدة مع فيدباك تلقائي.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon">✅</div>
+            <h3 style="margin-bottom:8px; font-size:1.08rem;">الفحص قبل التسليم</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary); line-height:1.6;">يتحقق من اكتمال المهام والمعايير وأسئلة الفهم قبل وصول التسليم للمعلم.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="authModal" onclick="closeModalOnOutside(event)">
+    <div class="modal-box">
+      <button class="close-modal" onclick="closeAuthModal()">✕</button>
+
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+        <svg width="28" height="28" viewBox="0 0 120 120" fill="none">
+          <polygon points="12,18 56,44 62,88 44,76 38,52" fill="#9D00FF"/>
+          <polygon points="20,46 54,66 56,78 28,62" fill="#c785ff"/>
+          <polygon points="60,42 94,45 101,56 96,60 66,56" fill="#9D00FF"/>
+          <polygon points="62,56 84,57 90,63 66,74" fill="#d39eff"/>
+          <polygon points="92,61 107,69 103,83 96,74 84,74" fill="#9D00FF"/>
+          <polygon points="65,77 81,70 91,106 72,91" fill="#9D00FF"/>
+        </svg>
+        <h2 id="modalTitle" style="font-size:1.4rem;">تسجيل الدخول</h2>
+      </div>
+
+      <div id="authAlert" class="alert"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="loginEmail" placeholder="name@school.jo" required />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="loginPass" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-top-register" style="width:100%; margin-top:8px; padding:13px;">دخول ➔</button>
+        <p style="text-align:center; margin-top:14px; font-size:0.88rem; color:var(--text-secondary);">
+          ما عندك حساب؟ <a href="#" onclick="openAuthModal('register'); return false;" style="color:#e879f9; font-weight:700;">أنشئ حسابك</a>
+        </p>
+      </form>
+
+      <form id="registerForm" onsubmit="handleRegister(event)" style="display:none;">
+        <div class="form-group">
+          <label>الاسم الكامل</label>
+          <input type="text" id="regName" placeholder="الاسم الثلاثي" required />
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="regEmail" placeholder="name@school.jo" required />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="regPass" placeholder="••••••••" required />
+        </div>
+        <div class="form-group">
+          <label>تأكيد كلمة المرور</label>
+          <input type="password" id="regConfirmPass" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn-top-register" style="width:100%; margin-top:8px; padding:13px;">إنشاء الحساب ➔</button>
+        <p style="text-align:center; margin-top:14px; font-size:0.88rem; color:var(--text-secondary);">
+          عندك حساب؟ <a href="#" onclick="openAuthModal('login'); return false;" style="color:#e879f9; font-weight:700;">تسجيل الدخول</a>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    const SCHOOL_DISPLAY_NAME = "مدرسة مؤتة الثانوية للبنين";
+
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      document.getElementById('themeToggleBtn').textContent = isLight ? '🌙' : '☀️';
+    }
+
+    function checkAuthStatus() {
+      const user = getCurrentUser();
+      const topbarActions = document.getElementById('topbarActions');
+      const heroActions = document.getElementById('heroActions');
+      const schoolHeaderPill = document.getElementById('schoolHeaderPill');
+      const sidebarSchoolName = document.getElementById('sidebarSchoolName');
+
+      if (user) {
+        schoolHeaderPill.innerHTML = `
+          <span class="pulse-dot"></span>
+          <span>أهلاً بك، ${user.name}</span>
+          <span class="school-badge-tag">🏫 ${SCHOOL_DISPLAY_NAME}</span>
+        `;
+
+        if (sidebarSchoolName) {
+          sidebarSchoolName.innerHTML = `<strong style="color:#e879f9;">${SCHOOL_DISPLAY_NAME}</strong>`;
+        }
+
+        topbarActions.innerHTML = `
+          <button class="theme-btn" onclick="toggleTheme()" id="themeToggleBtn" title="تبديل المظهر">☀️</button>
+          <button class="btn-top-login" onclick="window.location.href='student-assignments.html'">الصفوف والمجموعات ➔</button>
+          <button class="btn-top-register" onclick="handleLogout()" style="background: linear-gradient(135deg, #ef4444, #b91c1c);">تسجيل الخروج 🔄</button>
+        `;
+
+        heroActions.innerHTML = `
+          <button class="btn-hero-white" onclick="window.location.href='student-assignments.html'">الصفوف والمجموعات ➔</button>
+          <button class="btn-hero-glass" onclick="handleLogout()">تسجيل الخروج</button>
+        `;
+      } else {
+        schoolHeaderPill.innerHTML = `
+          <span class="pulse-dot"></span>
+          <span>بوابة BTEC الموحدة</span>
+        `;
+        if (sidebarSchoolName) {
+          sidebarSchoolName.textContent = 'التسليم والتقييم في مكان واحد';
+        }
+        topbarActions.innerHTML = `
+          <button class="theme-btn" onclick="toggleTheme()" id="themeToggleBtn" title="تبديل المظهر">☀️</button>
+          <button class="btn-top-login" onclick="openAuthModal('login')">تسجيل الدخول</button>
+          <button class="btn-top-register" onclick="openAuthModal('register')">أنشئ حسابك</button>
+        `;
+        heroActions.innerHTML = `
+          <button class="btn-hero-white" onclick="openAuthModal('register')">أنشئ حسابك ➔</button>
+          <button class="btn-hero-glass" onclick="openAuthModal('login')">تسجيل الدخول</button>
+        `;
+      }
+    }
+
+    function handleLogout() {
+      setCurrentUser(null);
+      checkAuthStatus();
+    }
+
+    function openAuthModal(mode) {
+      document.getElementById('authModal').classList.add('open');
+      document.getElementById('authAlert').style.display = 'none';
+      if (mode === 'login') {
+        document.getElementById('modalTitle').textContent = 'تسجيل الدخول';
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('registerForm').style.display = 'none';
+      } else {
+        document.getElementById('modalTitle').textContent = 'أنشئ حسابك';
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'block';
+      }
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('open');
+    }
+
+    function closeModalOnOutside(e) {
+      if (e.target.id === 'authModal') closeAuthModal();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const db = getDB();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const alertBox = document.getElementById('authAlert');
+
+      const user = db.users.find(u => u.email.toLowerCase() === email);
+      if (!user) {
+        alertBox.className = 'alert alert-error';
+        alertBox.textContent = 'الحساب غير مسجل! يرجى الضغط على "أنشئ حسابك" أولاً.';
+        alertBox.style.display = 'block';
+        return;
+      }
+
+      user.schoolName = SCHOOL_DISPLAY_NAME;
+      setCurrentUser(user);
+      closeAuthModal();
+      checkAuthStatus();
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const db = getDB();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('regPass').value;
+      const confirmPass = document.getElementById('regConfirmPass').value;
+      const alertBox = document.getElementById('authAlert');
+
+      if (pass !== confirmPass) {
+        alertBox.className = 'alert alert-error';
+        alertBox.textContent = 'كلمتا المرور غير متطابقتين.';
+        alertBox.style.display = 'block';
+        return;
+      }
+
+      if (db.users.some(u => u.email.toLowerCase() === email)) {
+        alertBox.className = 'alert alert-error';
+        alertBox.textContent = 'هذا البريد مسجل مسبقاً، يمكنك تسجيل الدخول مباشرة.';
+        alertBox.style.display = 'block';
+        return;
+      }
+
+      const newUser = {
+        id: 'u_' + Date.now(),
+        name,
+        email,
+        role: 'student',
+        schoolName: SCHOOL_DISPLAY_NAME,
+        approved: true
+      };
+
+      db.users.push(newUser);
+      saveDB(db);
+      setCurrentUser(newUser);
+      closeAuthModal();
+      checkAuthStatus();
+    }
+  </script>
+</body>
+</html>
